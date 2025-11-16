@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - นายธันวาท์ ธรรมเจริญ</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Kanit', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0a0a23 0%, #1a1a3e 50%, #2d2d5f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 150, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(138, 43, 226, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 20, 147, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 90% 20%, rgba(0, 255, 255, 0.2) 0%, transparent 50%);
+            animation: electricPulse 4s ease-in-out infinite alternate;
+        }
+        
+        .gradient-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(0, 150, 255, 0.1) 49%, rgba(0, 150, 255, 0.3) 50%, rgba(0, 150, 255, 0.1) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(138, 43, 226, 0.1) 49%, rgba(138, 43, 226, 0.3) 50%, rgba(138, 43, 226, 0.1) 51%, transparent 52%);
+            animation: electricFlow 6s linear infinite;
+        }
+        
+        @keyframes electricPulse {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+        }
+        
+        @keyframes electricFlow {
+            0% {
+                transform: translateX(-100%) translateY(-100%);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%);
+            }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #3b82f6;
+        }
+        
+        .loading-spinner {
+            border: 3px solid #f3f4f6;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.error {
+            background: #ef4444;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            margin: 20px;
+            padding: 0;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #94a3b8;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #f1f5f9;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-900"><!-- Navigation -->
+  <nav class="bg-slate-800 shadow-lg sticky top-0 z-50">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <div class="flex items-center">
+      <h1 class="text-xl font-bold text-white" id="nav-title">Portfolio</h1>
+     </div>
+     <div class="hidden md:flex space-x-8"><a href="#home" class="nav-link active text-slate-300 hover:text-blue-400 px-3 py-2 text-sm font-medium" onclick="showSection('home', this)">หน้าแรก</a> <a href="#about" class="nav-link text-slate-300 hover:text-blue-400 px-3 py-2 text-sm font-medium" onclick="showSection('about', this)">ประวัติ</a> <a href="#portfolio" class="nav-link text-slate-300 hover:text-blue-400 px-3 py-2 text-sm font-medium" onclick="showSection('portfolio', this)">ผลงาน</a> <a href="#contact" class="nav-link text-slate-300 hover:text-blue-400 px-3 py-2 text-sm font-medium" onclick="showSection('contact', this)">ติดต่อ</a>
+     </div>
+     <div class="md:hidden"><button id="mobile-menu-btn" class="text-slate-300 hover:text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 p-2" onclick="toggleMobileMenu()" aria-label="เปิดเมนู">
+       <svg class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden pb-4"><a href="#home" class="block px-3 py-2 text-slate-300 hover:text-blue-400" onclick="showSection('home', this); toggleMobileMenu()">หน้าแรก</a> <a href="#about" class="block px-3 py-2 text-slate-300 hover:text-blue-400" onclick="showSection('about', this); toggleMobileMenu()">ประวัติ</a> <a href="#portfolio" class="block px-3 py-2 text-slate-300 hover:text-blue-400" onclick="showSection('portfolio', this); toggleMobileMenu()">ผลงาน</a> <a href="#contact" class="block px-3 py-2 text-slate-300 hover:text-blue-400" onclick="showSection('contact', this); toggleMobileMenu()">ติดต่อ</a>
+    </div>
+   </div>
+  </nav>
+  <main><!-- Home Section -->
+   <section id="home" class="section">
+    <div class="gradient-bg min-h-96 flex items-center">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div class="text-center text-white">
+       <div class="mb-8">
+        <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden shadow-lg"><img src="https://ibb.co/YB4HxX01" alt="รูปโปรไฟล์ - นายธันวาท์ ธรรมเจริญ" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center" style="display: none;">
+          <svg class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+       <h1 class="text-4xl md:text-6xl font-bold mb-4" id="student-name-display">นายธันวาท์ ธรรมเจริญ</h1>
+       <p class="text-xl md:text-2xl mb-2 text-blue-100" id="student-info-display">ชั้น ม.6/1 เลขที่ 16</p>
+       <p class="text-lg md:text-xl mb-8 text-blue-200" id="school-name-display">โรงเรียนสกลวิทยา</p>
+       <p class="text-xl md:text-2xl mb-8 font-light" id="hero-slogan-display">เรียนรู้ เติบโต แสดงศักยภาพของฉัน</p><button onclick="showSection('portfolio')" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:from-blue-700 hover:to-purple-700 transition duration-300 shadow-lg relative overflow-hidden electric-button" id="cta-button-display"> <span class="relative z-10">ดูผลงานทั้งหมด</span>
+        <div class="absolute inset-0 bg-gradient-to-r from-cyan-400/20 to-blue-400/20 opacity-0 hover:opacity-100 transition-opacity duration-300"></div></button>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="section">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">ประวัติส่วนตัว</h2>
+      <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+     </div>
+     <div class="bg-slate-800 rounded-2xl shadow-lg p-8 md:p-12 relative overflow-hidden electric-card">
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+       <div class="text-center">
+        <div class="w-48 h-48 mx-auto md:mx-0 rounded-full overflow-hidden shadow-xl"><img src="https://media.discordapp.net/attachments/764479799866818580/1439622450953453701/retouch_2025081222001166.jpg?ex=691b3063&is=6919dee3&hm=c826d60d0c0a3cc22608f6f765e7b575bd0837a77875d333feb5815ef9597b97&=&format=webp&width=788&height=1050" alt="รูปโปรไฟล์ - นายธันวาท์ ธรรมเจริญ" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="w-48 h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center" style="display: none;">
+          <svg class="w-24 h-24 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+       <div class="space-y-6">
+        <div>
+         <h3 class="text-lg font-semibold text-slate-300 mb-2">ชื่อ-นามสกุล</h3>
+         <p class="text-xl text-white" id="about-name">นายธันวาท์ ธรรมเจริญ</p>
+        </div>
+        <div>
+         <h3 class="text-lg font-semibold text-slate-300 mb-2">ชั้นเรียน</h3>
+         <p class="text-xl text-white" id="about-class">ม.6/1</p>
+        </div>
+        <div>
+         <h3 class="text-lg font-semibold text-slate-300 mb-2">เลขที่</h3>
+         <p class="text-xl text-white" id="about-number">16</p>
+        </div>
+        <div>
+         <h3 class="text-lg font-semibold text-slate-300 mb-2">โรงเรียน</h3>
+         <p class="text-xl text-white" id="about-school">โรงเรียนสกลวิทยา</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">My Portfolio</h2>
+      <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+     </div><!-- Portfolio Grid -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Project 1 -->
+      <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden card-hover relative electric-work-card cursor-pointer" onclick="openProjectModal('project1')">
+       <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+       <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+        <svg class="w-16 h-16 text-white" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+       </div>
+       <div class="p-6 relative z-10">
+        <h3 class="text-xl font-bold text-white mb-2">Web Development Project</h3>
+        <p class="text-slate-300 mb-4">A comprehensive web application built with modern technologies including HTML5, CSS3, and JavaScript. Features responsive design and interactive user interface.</p>
+        <div class="flex justify-between items-center"><span class="text-sm text-slate-400">2024</span> <span class="text-blue-400 text-sm font-medium">Click to view details →</span>
+        </div>
+       </div>
+      </div><!-- Project 2 -->
+      <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden card-hover relative electric-work-card cursor-pointer" onclick="openProjectModal('project2')">
+       <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+       <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+        <svg class="w-16 h-16 text-white" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+       </div>
+       <div class="p-6 relative z-10">
+        <h3 class="text-xl font-bold text-white mb-2">Mobile App Design</h3>
+        <p class="text-slate-300 mb-4">User interface design for a mobile application focusing on user experience and modern design principles. Created using design tools and prototyping software.</p>
+        <div class="flex justify-between items-center"><span class="text-sm text-slate-400">2024</span> <span class="text-blue-400 text-sm font-medium">Click to view details →</span>
+        </div>
+       </div>
+      </div><!-- Project 3 -->
+      <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden card-hover relative electric-work-card cursor-pointer" onclick="openProjectModal('project3')">
+       <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+       <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+        <svg class="w-16 h-16 text-white" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+       </div>
+       <div class="p-6 relative z-10">
+        <h3 class="text-xl font-bold text-white mb-2">Data Analysis Project</h3>
+        <p class="text-slate-300 mb-4">Statistical analysis and data visualization project using various analytical tools. Includes data collection, processing, and presentation of findings.</p>
+        <div class="flex justify-between items-center"><span class="text-sm text-slate-400">2024</span> <span class="text-blue-400 text-sm font-medium">Click to view details →</span>
+        </div>
+       </div>
+      </div><!-- Project 4 -->
+      <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden card-hover relative electric-work-card cursor-pointer" onclick="openProjectModal('project4')">
+       <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+       <div class="h-48 bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center">
+        <svg class="w-16 h-16 text-white" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2" />
+        </svg>
+       </div>
+       <div class="p-6 relative z-10">
+        <h3 class="text-xl font-bold text-white mb-2">Research Project</h3>
+        <p class="text-slate-300 mb-4">Academic research project focusing on technology trends and their impact on education. Includes literature review, methodology, and comprehensive analysis.</p>
+        <div class="flex justify-between items-center"><span class="text-sm text-slate-400">2024</span> <span class="text-blue-400 text-sm font-medium">Click to view details →</span>
+        </div>
+       </div>
+      </div><!-- Project 5 -->
+      <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden card-hover relative electric-work-card cursor-pointer" onclick="openProjectModal('project5')">
+       <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+       <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-600 flex items-center justify-center">
+        <svg class="w-16 h-16 text-white" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+       </div>
+       <div class="p-6 relative z-10">
+        <h3 class="text-xl font-bold text-white mb-2">Creative Design Portfolio</h3>
+        <p class="text-slate-300 mb-4">Collection of creative design works including graphic design, digital art, and visual communication projects. Showcases artistic skills and creativity.</p>
+        <div class="flex justify-between items-center"><span class="text-sm text-slate-400">2024</span> <span class="text-blue-400 text-sm font-medium">Click to view details →</span>
+        </div>
+       </div>
+      </div><!-- Project 6 -->
+      <div class="bg-slate-800 rounded-2xl shadow-lg overflow-hidden card-hover relative electric-work-card cursor-pointer" onclick="openProjectModal('project6')">
+       <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+       <div class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center">
+        <svg class="w-16 h-16 text-white" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <div class="p-6 relative z-10">
+        <h3 class="text-xl font-bold text-white mb-2">Innovation Project</h3>
+        <p class="text-slate-300 mb-4">Innovative solution development project addressing real-world problems. Includes ideation, prototyping, and implementation of creative solutions.</p>
+        <div class="flex justify-between items-center"><span class="text-sm text-slate-400">2024</span> <span class="text-blue-400 text-sm font-medium">Click to view details →</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="section">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">ติดต่อฉัน</h2>
+      <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+     </div>
+     <div class="bg-slate-800 rounded-2xl shadow-lg p-8 md:p-12 relative overflow-hidden electric-card">
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5"></div>
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
+      <form id="contact-form" class="space-y-6 relative z-10">
+       <div class="grid md:grid-cols-2 gap-6">
+        <div><label for="contact-name" class="block text-sm font-medium text-slate-300 mb-2">ชื่อ</label> <input type="text" id="contact-name" name="name" required class="w-full px-4 py-3 border border-slate-600 bg-slate-700 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="ระบุชื่อของคุณ">
+        </div>
+        <div><label for="contact-email" class="block text-sm font-medium text-slate-300 mb-2">อีเมล</label> <input type="email" id="contact-email" name="email" required class="w-full px-4 py-3 border border-slate-600 bg-slate-700 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="example@email.com">
+        </div>
+       </div>
+       <div><label for="contact-message" class="block text-sm font-medium text-slate-300 mb-2">ข้อความ</label> <textarea id="contact-message" name="message" required rows="6" class="w-full px-4 py-3 border border-slate-600 bg-slate-700 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="เขียนข้อความที่ต้องการสื่อสาร"></textarea>
+       </div><button type="submit" class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 flex items-center justify-center gap-2"> <span id="submit-contact-text">ส่งข้อความ</span>
+        <div id="submit-contact-loading" class="loading-spinner hidden"></div></button>
+      </form>
+      <div id="contact-success" class="hidden text-center py-8">
+       <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+       </svg>
+       <h3 class="text-2xl font-bold text-white mb-2">ขอบคุณสำหรับข้อความ!</h3>
+       <p class="text-slate-300 mb-4">ฉันจะติดต่อกลับโดยเร็วที่สุด</p><button onclick="resetContactForm()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300"> ส่งข้อความใหม่ </button>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Project Detail Modal -->
+  <div id="projectModal" class="modal">
+   <div class="modal-content"><span class="close" onclick="closeProjectModal()">×</span>
+    <div id="modalContent"><!-- Content will be dynamically loaded here -->
+    </div>
+   </div>
+  </div><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-8">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+     <p class="text-gray-400 mb-2">© 2024 Portfolio - นายธันวาท์ ธรรมเจริญ</p>
+     <p class="text-sm text-gray-500"><a href="#" class="hover:text-blue-400 transition duration-300">นโยบายความเป็นส่วนตัว</a></p>
+    </div>
+   </div>
+  </footer><!-- Toast Notification -->
+  <div id="toast" class="toast"><span id="toast-message"></span>
+  </div>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            student_name: "นายธันวาท์ ธรรมเจริญ",
+            student_class: "ม.6/1",
+            student_number: "16",
+            school_name: "โรงเรียนสกลวิทยา",
+            hero_slogan: "เรียนรู้ เติบโต แสดงศักยภาพของฉัน",
+            cta_button: "ดูผลงานทั้งหมด"
+        };
+
+        // Project data
+        const projectData = {
+            project1: {
+                title: "Web Development Project",
+                shortDesc: "A comprehensive web application built with modern technologies including HTML5, CSS3, and JavaScript. Features responsive design and interactive user interface.",
+                fullDesc: "This comprehensive web development project showcases modern web technologies and best practices. Built using HTML5 for semantic structure, CSS3 for advanced styling and animations, and JavaScript for interactive functionality. The project features a fully responsive design that adapts seamlessly to different screen sizes and devices. Key features include dynamic content loading, smooth animations, user-friendly navigation, and optimized performance. The application demonstrates proficiency in front-end development, including DOM manipulation, event handling, and modern CSS techniques such as Flexbox and Grid layouts.",
+                technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "DOM Manipulation"],
+                features: ["Responsive Layout", "Interactive UI", "Smooth Animations", "Cross-browser Compatibility", "Performance Optimization"],
+                year: "2024",
+                duration: "3 months",
+                role: "Full-stack Developer",
+                gradient: "from-blue-400 to-blue-600",
+                icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            },
+            project2: {
+                title: "Mobile App Design",
+                shortDesc: "User interface design for a mobile application focusing on user experience and modern design principles. Created using design tools and prototyping software.",
+                fullDesc: "This mobile application design project focuses on creating an intuitive and visually appealing user interface for a modern mobile app. The design process involved extensive user research, wireframing, prototyping, and user testing. The final design features a clean, minimalist interface with carefully chosen color schemes, typography, and iconography. The app design emphasizes user experience with smooth navigation flows, clear information hierarchy, and accessibility considerations. Created using industry-standard design tools including Figma and Adobe XD, with interactive prototypes demonstrating user flows and micro-interactions.",
+                technologies: ["Figma", "Adobe XD", "Sketch", "Principle", "InVision"],
+                features: ["User Research", "Wireframing", "Interactive Prototypes", "Accessibility Design", "Design System"],
+                year: "2024",
+                duration: "2 months",
+                role: "UI/UX Designer",
+                gradient: "from-purple-400 to-purple-600",
+                icon: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+            },
+            project3: {
+                title: "Data Analysis Project",
+                shortDesc: "Statistical analysis and data visualization project using various analytical tools. Includes data collection, processing, and presentation of findings.",
+                fullDesc: "This comprehensive data analysis project demonstrates proficiency in statistical analysis, data visualization, and insights generation. The project involved collecting data from multiple sources, cleaning and preprocessing the data, performing statistical analysis, and creating meaningful visualizations to communicate findings. Used advanced analytical techniques including regression analysis, hypothesis testing, and predictive modeling. The project resulted in actionable insights and recommendations based on data-driven evidence. Tools used include Python, R, Excel, and various data visualization libraries to create compelling charts, graphs, and interactive dashboards.",
+                technologies: ["Python", "R", "Excel", "Pandas", "Matplotlib", "Seaborn", "Tableau"],
+                features: ["Data Collection", "Statistical Analysis", "Data Visualization", "Predictive Modeling", "Report Generation"],
+                year: "2024",
+                duration: "4 months",
+                role: "Data Analyst",
+                gradient: "from-green-400 to-green-600",
+                icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+            },
+            project4: {
+                title: "Research Project",
+                shortDesc: "Academic research project focusing on technology trends and their impact on education. Includes literature review, methodology, and comprehensive analysis.",
+                fullDesc: "This academic research project explores the impact of emerging technologies on modern education systems. The research involved extensive literature review, data collection through surveys and interviews, and comprehensive analysis of findings. The study examined how technologies such as artificial intelligence, virtual reality, and online learning platforms are transforming educational practices. The research methodology included both quantitative and qualitative approaches, ensuring robust and reliable results. The project culminated in a detailed research paper with recommendations for educational institutions and policymakers on technology integration strategies.",
+                technologies: ["Research Methodology", "Statistical Software", "Survey Tools", "Academic Writing", "Data Collection"],
+                features: ["Literature Review", "Primary Research", "Data Analysis", "Academic Writing", "Peer Review"],
+                year: "2024",
+                duration: "6 months",
+                role: "Research Assistant",
+                gradient: "from-red-400 to-red-600",
+                icon: "M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2"
+            },
+            project5: {
+                title: "Creative Design Portfolio",
+                shortDesc: "Collection of creative design works including graphic design, digital art, and visual communication projects. Showcases artistic skills and creativity.",
+                fullDesc: "This creative design portfolio showcases a diverse range of artistic and design projects spanning graphic design, digital art, branding, and visual communication. The portfolio includes logo designs, poster creations, digital illustrations, and brand identity projects. Each piece demonstrates strong understanding of design principles including color theory, typography, composition, and visual hierarchy. The work shows versatility across different design styles and mediums, from minimalist corporate designs to vibrant artistic illustrations. Created using professional design software and techniques, with attention to both aesthetic appeal and functional communication objectives.",
+                technologies: ["Adobe Creative Suite", "Photoshop", "Illustrator", "InDesign", "Digital Art Tools"],
+                features: ["Logo Design", "Brand Identity", "Digital Illustration", "Print Design", "Visual Communication"],
+                year: "2024",
+                duration: "Ongoing",
+                role: "Graphic Designer",
+                gradient: "from-yellow-400 to-orange-600",
+                icon: "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+            },
+            project6: {
+                title: "Innovation Project",
+                shortDesc: "Innovative solution development project addressing real-world problems. Includes ideation, prototyping, and implementation of creative solutions.",
+                fullDesc: "This innovation project focused on developing creative solutions to address real-world challenges in the community. The project followed a structured innovation process including problem identification, ideation, concept development, prototyping, and testing. The solution involved creating a sustainable and scalable approach to improve efficiency and user experience in daily activities. The project demonstrated skills in creative thinking, problem-solving, project management, and collaboration. Multiple iterations and user feedback sessions were conducted to refine the solution, resulting in a viable prototype with potential for real-world implementation and positive social impact.",
+                technologies: ["Design Thinking", "Prototyping Tools", "Project Management", "User Testing", "Innovation Methods"],
+                features: ["Problem Solving", "Creative Ideation", "Rapid Prototyping", "User Testing", "Implementation Strategy"],
+                year: "2024",
+                duration: "5 months",
+                role: "Innovation Lead",
+                gradient: "from-indigo-400 to-indigo-600",
+                icon: "M13 10V3L4 14h7v7l9-11h-7z"
+            }
+        };
+
+        // Initialize SDKs
+        async function initializeApp() {
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        // Update student info displays
+                        const studentName = config.student_name || defaultConfig.student_name;
+                        const studentClass = config.student_class || defaultConfig.student_class;
+                        const studentNumber = config.student_number || defaultConfig.student_number;
+                        const schoolName = config.school_name || defaultConfig.school_name;
+                        const heroSlogan = config.hero_slogan || defaultConfig.hero_slogan;
+                        const ctaButton = config.cta_button || defaultConfig.cta_button;
+
+                        // Update all displays
+                        document.getElementById('student-name-display').textContent = studentName;
+                        document.getElementById('student-info-display').textContent = `ชั้น ${studentClass} เลขที่ ${studentNumber}`;
+                        document.getElementById('school-name-display').textContent = schoolName;
+                        document.getElementById('hero-slogan-display').textContent = heroSlogan;
+                        document.getElementById('cta-button-display').textContent = ctaButton;
+
+                        // Update about section
+                        document.getElementById('about-name').textContent = studentName;
+                        document.getElementById('about-class').textContent = studentClass;
+                        document.getElementById('about-number').textContent = studentNumber;
+                        document.getElementById('about-school').textContent = schoolName;
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["student_name", config.student_name || defaultConfig.student_name],
+                        ["student_class", config.student_class || defaultConfig.student_class],
+                        ["student_number", config.student_number || defaultConfig.student_number],
+                        ["school_name", config.school_name || defaultConfig.school_name],
+                        ["hero_slogan", config.hero_slogan || defaultConfig.hero_slogan],
+                        ["cta_button", config.cta_button || defaultConfig.cta_button]
+                    ])
+                });
+            }
+        }
+
+        // Navigation functions
+        function showSection(sectionId, linkElement) {
+            // Smooth scroll to section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            if (linkElement) {
+                linkElement.classList.add('active');
+            } else {
+                // Find and activate the correct nav link
+                const navLink = document.querySelector(`a[href="#${sectionId}"]`);
+                if (navLink) {
+                    navLink.classList.add('active');
+                }
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Project modal functions
+        function openProjectModal(projectId) {
+            const project = projectData[projectId];
+            if (!project) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="relative">
+                    <div class="h-64 bg-gradient-to-br ${project.gradient} flex items-center justify-center">
+                        <svg class="w-24 h-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="${project.icon}" />
+                        </svg>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-6">
+                            <h2 class="text-3xl font-bold text-white mb-2">${project.title}</h2>
+                            <div class="flex flex-wrap gap-4 text-sm text-slate-400 mb-4">
+                                <span>📅 ${project.year}</span>
+                                <span>⏱️ ${project.duration}</span>
+                                <span>👤 ${project.role}</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="text-xl font-semibold text-white mb-3">Project Overview</h3>
+                            <p class="text-slate-300 leading-relaxed">${project.fullDesc}</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-3">Technologies Used</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${project.technologies.map(tech => `
+                                        <span class="bg-blue-600/20 text-blue-300 px-3 py-1 rounded-full text-sm border border-blue-500/30">
+                                            ${tech}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-3">Key Features</h3>
+                                <ul class="space-y-2">
+                                    ${project.features.map(feature => `
+                                        <li class="text-slate-300 flex items-center">
+                                            <svg class="w-4 h-4 text-green-400 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                            ${feature}
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-600 pt-6">
+                            <div class="flex flex-wrap gap-4 justify-center">
+                                <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition duration-300 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                    View Live Demo
+                                </button>
+                                <button class="bg-slate-600 hover:bg-slate-700 text-white px-6 py-2 rounded-lg transition duration-300 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                    Download Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('projectModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProjectModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+            }
+        });
+
+
+
+        // Contact form functions
+        async function handleContactSubmit(event) {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById('submit-contact-text');
+            const loadingSpinner = document.getElementById('submit-contact-loading');
+            
+            // Show loading state
+            submitBtn.textContent = 'กำลังส่ง...';
+            loadingSpinner.classList.remove('hidden');
+
+            // Simulate form submission
+            setTimeout(() => {
+                // Reset loading state
+                submitBtn.textContent = 'ส่งข้อความ';
+                loadingSpinner.classList.add('hidden');
+
+                document.getElementById('contact-form').classList.add('hidden');
+                document.getElementById('contact-success').classList.remove('hidden');
+                showToast('ส่งข้อความเรียบร้อยแล้ว!');
+            }, 1500);
+        }
+
+        function resetContactForm() {
+            document.getElementById('contact-form').classList.remove('hidden');
+            document.getElementById('contact-success').classList.add('hidden');
+            document.getElementById('contact-form').reset();
+        }
+
+        // Utility functions
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Scroll detection for navigation
+        function updateActiveNavOnScroll() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            
+            // Form event listeners
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmit);
+            
+            // Scroll event listener
+            window.addEventListener('scroll', updateActiveNavOnScroll);
+            
+            // Initial call to set active nav
+            updateActiveNavOnScroll();
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99f7e7cc0536fe1d',t:'MTc2MzMwNTcyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
